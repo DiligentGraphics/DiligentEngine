@@ -22,9 +22,7 @@ jobs:
 
     steps:
     - name: Clean Disk
-      uses: DiligentGraphics/github-action/clean-disk-ubuntu@v42
-      with:
-        preserve-android-ndk: ${{env.ANDROID_NDK_VERSION}}
+      uses: DiligentGraphics/github-action/clean-disk-ubuntu@v43
 
     - name: Clone repository
       uses: actions/checkout@v6
@@ -33,12 +31,12 @@ jobs:
 
     - name: Set up build environment
       if:   success()
-      uses: DiligentGraphics/github-action/setup-build-env@v42
+      uses: DiligentGraphics/github-action/setup-build-env@v43
       with:
         platform: Android
 
     - name: Set up Java binding generation
-      uses: DiligentGraphics/github-action/setup-java-bindings@v42
+      uses: DiligentGraphics/github-action/setup-java-bindings@v43
       with:
         java-home: ${{env.JAVA_HOME}}
 
@@ -77,17 +75,17 @@ jobs:
         submodules: recursive
 
     - name: Set up build environment
-      uses: DiligentGraphics/github-action/setup-build-env@v42
+      uses: DiligentGraphics/github-action/setup-build-env@v43
       with:
         platform: Android
 
     - name: Set up Java binding generation
-      uses: DiligentGraphics/github-action/setup-java-bindings@v42
+      uses: DiligentGraphics/github-action/setup-java-bindings@v43
       with:
         java-home: ${{env.JAVA_HOME}}
 
     - name: Configure CMake
-      uses: DiligentGraphics/github-action/configure-cmake@v42
+      uses: DiligentGraphics/github-action/configure-cmake@v43
       with:
         generator: Ninja
         build-type: Debug
@@ -99,7 +97,7 @@ jobs:
           ${{env.RADIENT_JAVA_CMAKE_ARGS}}
 
     - name: Build
-      uses: DiligentGraphics/github-action/build@v42
+      uses: DiligentGraphics/github-action/build@v43
       with:
         target: RadientTest RadientJNI Radient-JavaClasses
 
@@ -109,6 +107,6 @@ jobs:
         ctest --test-dir "$DILIGENT_BUILD_DIR/DiligentFX/Radient/bindings" -L Model --output-on-failure
 
     - name: Test Radient on Android
-      uses: DiligentGraphics/github-action/run-radient-android-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-android-tests@v43
       with:
         artifact-name: RadientAndroid-x86_64-Debug

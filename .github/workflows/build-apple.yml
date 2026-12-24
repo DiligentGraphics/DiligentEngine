@@ -74,7 +74,7 @@ jobs:
 
     - name: Set up build environment
       if: success()
-      uses: DiligentGraphics/github-action/setup-build-env@v42
+      uses: DiligentGraphics/github-action/setup-build-env@v43
       with:
         platform: ${{ matrix.platform }}
         # Vulkan SDK 1.4.370.0 no longer bundles MoltenVK.xcframework.
@@ -82,27 +82,27 @@ jobs:
 
     - name: Configure CMake
       if: success()
-      uses: DiligentGraphics/github-action/configure-cmake@v42
+      uses: DiligentGraphics/github-action/configure-cmake@v43
       with:
         build-type: ${{ matrix.build_type }}
         cmake-args: ${{ matrix.cmake_args }}
 
     - name: Build
       if:   success()
-      uses: DiligentGraphics/github-action/build@v42
+      uses: DiligentGraphics/github-action/build@v43
 
     - name: DiligentCoreTest
       if:   ${{ success() && matrix.platform == 'MacOS' }}
-      uses: DiligentGraphics/github-action/run-core-tests@v42
+      uses: DiligentGraphics/github-action/run-core-tests@v43
 
     - name: DiligentToolsTest
       if:   ${{ success() && matrix.platform == 'MacOS' }}
-      uses: DiligentGraphics/github-action/run-tools-tests@v42
+      uses: DiligentGraphics/github-action/run-tools-tests@v43
 
     - name: HLSL2GLSLConverterTest
       if:   ${{ success() && matrix.platform == 'MacOS' }}
-      uses: DiligentGraphics/github-action/run-hlsl2glsl-converter-test@v42
+      uses: DiligentGraphics/github-action/run-hlsl2glsl-converter-test@v43
 
     - name: RadientTest
       if:   ${{ success() && matrix.platform == 'MacOS' }}
-      uses: DiligentGraphics/github-action/run-radient-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-tests@v43

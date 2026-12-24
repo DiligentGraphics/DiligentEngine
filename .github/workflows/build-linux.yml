@@ -96,7 +96,7 @@ jobs:
 
     - name: Set up build environment
       if:   success()
-      uses: DiligentGraphics/github-action/setup-build-env@v42
+      uses: DiligentGraphics/github-action/setup-build-env@v43
       with:
         platform:        Linux
         cmake-generator: ${{ matrix.cmake_generator }}
@@ -104,11 +104,11 @@ jobs:
     # Run Java marshalling and Radient integration tests in GCC/Clang Debug and Release.
     - name: Set up Java bindings
       if: matrix.name == 'GCC' || matrix.name == 'Clang'
-      uses: DiligentGraphics/github-action/setup-java-bindings@v42
+      uses: DiligentGraphics/github-action/setup-java-bindings@v43
 
     - name: Configure CMake
       if:   success()
-      uses: DiligentGraphics/github-action/configure-cmake@v42
+      uses: DiligentGraphics/github-action/configure-cmake@v43
       with:
         cc:         ${{ matrix.cc }}
         cxx:        ${{ matrix.cxx }}
@@ -120,11 +120,11 @@ jobs:
     - name: Build
       id:   build
       if:   success()
-      uses: DiligentGraphics/github-action/build@v42
+      uses: DiligentGraphics/github-action/build@v43
 
     - name: Build Java marshalling tests
       if: matrix.name == 'GCC' || matrix.name == 'Clang'
-      uses: DiligentGraphics/github-action/build-java-binding-tests@v42
+      uses: DiligentGraphics/github-action/build-java-binding-tests@v43
       with:
         configuration: ${{ matrix.build_type }}
         cc: ${{ matrix.cc }}
@@ -133,35 +133,35 @@ jobs:
     # Reuse the JNI library and Java classes produced by the main build.
     - name: Test Java bindings
       if: matrix.name == 'GCC' || matrix.name == 'Clang'
-      uses: DiligentGraphics/github-action/run-java-binding-tests@v42
+      uses: DiligentGraphics/github-action/run-java-binding-tests@v43
 
       # Core tests
     - name: DiligentCoreTest
       if:   success()
-      uses: DiligentGraphics/github-action/run-core-tests@v42
+      uses: DiligentGraphics/github-action/run-core-tests@v43
 
     - name: DiligentCoreAPITest VK
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-core-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-core-gpu-tests@v43
       with:
         mode: vk_sw
 
     - name: DiligentCoreAPITest VK Compatibility
       if: ${{ (success() || failure() && steps.build.outcome == 'success') && (matrix.name == 'Clang' || matrix.name == 'GCC') }}
-      uses: DiligentGraphics/github-action/run-core-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-core-gpu-tests@v43
       with:
         mode: vk_sw
         vk-compatibility: true
 
     - name: DiligentCoreAPITest GL
       if: ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-core-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-core-gpu-tests@v43
       with:
         mode: gl
 
     - name: DiligentCoreAPITest GL with Non-Separable Programs
       if: ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-core-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-core-gpu-tests@v43
       with:
         mode: gl
         non-separable-progs: true
@@ -169,50 +169,50 @@ jobs:
       # Tools tests
     - name: DiligentToolsTest
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-tools-tests@v42
+      uses: DiligentGraphics/github-action/run-tools-tests@v43
 
     - name: DiligentToolsGPUTest VK
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-tools-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-tools-gpu-tests@v43
       with:
         mode: vk_sw
 
     - name: DiligentToolsGPUTest GL
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-tools-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-tools-gpu-tests@v43
       with:
         mode: gl
 
     - name: HLSL2GLSLConverterTest
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-hlsl2glsl-converter-test@v42
+      uses: DiligentGraphics/github-action/run-hlsl2glsl-converter-test@v43
 
       # FX tests
     - name: RadientTest
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-radient-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-tests@v43
 
     - name: DiligentFXGPUTest VK
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-fx-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-fx-gpu-tests@v43
       with:
         mode: vk_sw
 
     - name: DiligentFXGPUTest GL
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-fx-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-fx-gpu-tests@v43
       with:
         mode: gl
 
     - name: RadientGPUTest VK
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-radient-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-gpu-tests@v43
       with:
         mode: vk_sw
 
     - name: RadientGPUTest GL
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-radient-gpu-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-gpu-tests@v43
       with:
         mode: gl
 
@@ -236,7 +236,7 @@ jobs:
 
     - name: RadientRenderTest VK
       if: ${{ (success() || failure()) && steps.build.outcome == 'success' && steps.radient_test_data.outcome == 'success' && steps.gltf_sample_assets.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-radient-render-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-render-tests@v43
       with:
         mode:        vk_sw
         models-path: ${{github.workspace}}/glTF-Sample-Assets
@@ -247,26 +247,26 @@ jobs:
       # Samples tests
     - name: Sample Tests Vk
       if:   ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-sample-tests@v42
+      uses: DiligentGraphics/github-action/run-sample-tests@v43
       with:
         mode: "vk_sw"
 
     - name: Sample Tests Vk Compatibility
       if:   success()
-      uses: DiligentGraphics/github-action/run-sample-tests@v42
+      uses: DiligentGraphics/github-action/run-sample-tests@v43
       with:
         mode:             "vk_sw"
         vk-compatibility: "true"
 
     - name: Sample Tests GL
       if:    ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-sample-tests@v42
+      uses: DiligentGraphics/github-action/run-sample-tests@v43
       with:
         mode: "gl"
 
     - name: Sample Tests GL with Non-Separable Programs
       if:    ${{ success() || failure() && steps.build.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-sample-tests@v42
+      uses: DiligentGraphics/github-action/run-sample-tests@v43
       with:
         mode:                "gl"
         non-separable-progs: "true"

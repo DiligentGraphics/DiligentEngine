@@ -45,7 +45,7 @@ jobs:
 
     - name: Set up build environment
       if: success()
-      uses: DiligentGraphics/github-action/setup-build-env@v42
+      uses: DiligentGraphics/github-action/setup-build-env@v43
       with:
         platform: Web
 
@@ -68,7 +68,7 @@ jobs:
 
     - name: Configure CMake
       if: success()
-      uses: DiligentGraphics/github-action/configure-cmake@v42
+      uses: DiligentGraphics/github-action/configure-cmake@v43
       with:
         build-type: ${{ matrix.build_type }}
         cmake-args: >-
@@ -79,7 +79,7 @@ jobs:
     - name: Build
       id: build
       if: success()
-      uses: DiligentGraphics/github-action/build@v42
+      uses: DiligentGraphics/github-action/build@v43
 
     - name: Build JavaScript binding tests
       id: binding_tests_build
@@ -107,7 +107,7 @@ jobs:
     - name: Test Core CPU in Chrome
       if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       timeout-minutes: 20
-      uses: DiligentGraphics/github-action/run-core-cpu-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-core-cpu-browser-tests@v43
       with:
         source-dir: DiligentCore
         build-dir: ${{ env.DILIGENT_BUILD_DIR }}/DiligentCore
@@ -118,7 +118,7 @@ jobs:
     - name: Test Core WebGPU in Chrome
       if: ${{ !cancelled() && runner.os != 'macOS' && !contains(matrix.cmake_args, '-DDILIGENT_NO_WEBGPU=ON') && steps.build.outcome == 'success' }}
       timeout-minutes: 20
-      uses: DiligentGraphics/github-action/run-core-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-core-browser-tests@v43
       with:
         source-dir: DiligentCore
         build-dir: ${{ env.DILIGENT_BUILD_DIR }}/DiligentCore
@@ -127,28 +127,28 @@ jobs:
     - name: Test Tools CPU in Chrome
       if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       timeout-minutes: 20
-      uses: DiligentGraphics/github-action/run-tools-cpu-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-tools-cpu-browser-tests@v43
       with:
         artifact-name: ToolsCPU-Chrome-${{runner.os}}-${{matrix.build_type}}
 
     - name: Test Tools WebGPU in Chrome
       if: ${{ !cancelled() && runner.os != 'macOS' && !contains(matrix.cmake_args, '-DDILIGENT_NO_WEBGPU=ON') && steps.build.outcome == 'success' }}
       timeout-minutes: 20
-      uses: DiligentGraphics/github-action/run-tools-gpu-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-tools-gpu-browser-tests@v43
       with:
         artifact-name: ToolsWebGPU-Chrome-${{runner.os}}-${{matrix.build_type}}
 
     - name: Test Radient CPU in Chrome
       if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       timeout-minutes: 20
-      uses: DiligentGraphics/github-action/run-radient-cpu-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-cpu-browser-tests@v43
       with:
         artifact-name: RadientCPU-Chrome-${{runner.os}}-${{matrix.build_type}}
 
     - name: Test Radient WebGPU in Chrome
       if: ${{ !cancelled() && runner.os != 'macOS' && !contains(matrix.cmake_args, '-DDILIGENT_NO_WEBGPU=ON') && steps.build.outcome == 'success' }}
       timeout-minutes: 20
-      uses: DiligentGraphics/github-action/run-radient-gpu-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-gpu-browser-tests@v43
       with:
         artifact-name: RadientWebGPU-Chrome-${{runner.os}}-${{matrix.build_type}}
 
@@ -195,7 +195,7 @@ jobs:
 
     - name: Test Radient JavaScript bindings and render goldens in Chrome
       if: ${{ !cancelled() && runner.os == 'Linux' && steps.radient_bindings_build.outcome == 'success' && steps.radient_test_data.outcome == 'success' && steps.gltf_sample_assets.outcome == 'success' }}
-      uses: DiligentGraphics/github-action/run-radient-render-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-radient-render-browser-tests@v43
       with:
         models-path: ${{github.workspace}}/glTF-Sample-Assets
         assets-path: ${{github.workspace}}/RadientTestData
@@ -205,7 +205,7 @@ jobs:
     - name: Test sample captures in Chrome
       if: ${{ !cancelled() && runner.os == 'Linux' && steps.build.outcome == 'success' && steps.sample_test_data.outcome == 'success' }}
       timeout-minutes: 30
-      uses: DiligentGraphics/github-action/run-sample-browser-tests@v42
+      uses: DiligentGraphics/github-action/run-sample-browser-tests@v43
       with:
         artifact-name: SamplesChrome-WebGPU-${{matrix.build_type}}
 
@@ -238,7 +238,7 @@ jobs:
     # Reuse the tested Release SDK; publishing will consume this exact tarball.
     - name: Package and validate Radient npm SDK
       if: ${{ success() && runner.os == 'Linux' && matrix.build_type == 'Release' }}
-      uses: DiligentGraphics/github-action/package-radient-npm@v42
+      uses: DiligentGraphics/github-action/package-radient-npm@v43
       with:
         version: ${{steps.npm_version.outputs.version}}
         # Keep rerun artifacts separate. A retry of only failed jobs may reuse
